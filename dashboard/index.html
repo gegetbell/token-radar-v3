@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar v3 — 198 pre-token protocols ranked, all 758 accounted for</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Radar <span class="v">v3</span></h1>
+    <p class="sub">Pre-token protocols ranked by implied 12-month value:
+      <b>Huber size-curve value if a token launches</b> &times;
+      <b>conditional 12-month launch odds</b> from peer history.
+      Every term tested held out twice; nothing hardcoded.</p>
+  </div>
+  <div class="topmeta" id="topmeta"></div>
+</header>
+
+<section class="stats" id="stats"></section>
+<p class="checkline" id="checkline"></p>
+
+<section class="panel">
+  <h2>Protocol accounting — every one of 758 in exactly one lane</h2>
+  <div class="ledgerbar" id="ledgerbar"></div>
+  <div class="ledgerkeys" id="ledgerkeys"></div>
+  <p class="muted">Ranked = records no token and is not a wrapped, staked, bridged or exchange
+    product of a token that trades. Set aside = pre-token but one of those products.
+    The watchlist (TVL &ge; $50M, no token recorded) is a floor, never the ceiling:
+    all 40 watchlist protocols are on the board, and 158 ranked rows sit below that floor.</p>
+</section>
+
+<section class="panel">
+  <h2>Out-of-sample evidence</h2>
+  <p class="muted">A term is kept only if it lowers the held-out miss in <b>both</b> tests:
+    10-fold (each comp priced from the other nine tenths) and walk-forward
+    (comps listed earlier price comps listed later). Miss = median fold error.</p>
+  <div class="evgrid">
+    <div>
+      <h3>Value if a token launches — <span id="ncomps"></span> traded comps</h3>
+      <table class="ev" id="termTable"></table>
+      <p class="muted" id="fitNote"></p>
+    </div>
+    <div>
+      <h3>Launch odds — <span id="npeers"></span> peers with a listing date</h3>
+      <table class="ev" id="oddsTable"></table>
+      <p class="muted" id="oddsNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="panel controls">
+  <div class="ctl">
+    <label>Search <input id="q" type="search" placeholder="name, slug, category, chain"></label>
+    <label>Verdict
+      <select id="verdict">
+        <option value="">All verdicts</option><option>FARM</option>
+        <option>MARGINAL</option><option>SKIP</option>
+      </select>
+    </label>
+    <label>Category <select id="category"><option value="">All categories</option></select></label>
+    <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+  </div>
+  <div class="ctl sliders">
+    <label>Deposit <b id="depVal"></b>
+      <input id="deposit" type="range" min="250" max="25000" step="250" value="5000">
+    </label>
+    <label>Horizon <b id="horVal"></b>
+      <input id="horizon" type="range" min="4" max="52" step="2" value="12">
+    </label>
+    <span class="muted">Sliders re-run every farm verdict live.</span>
+    <button id="csvBtn" type="button">Export CSV</button>
+    <button id="jsonBtn" type="button">Export JSON</button>
+  </div>
+  <p class="muted" id="rowCount"></p>
+</section>
+
+<section class="panel tablewrap">
+  <table id="board">
+    <thead><tr>
+      <th data-sort="rank">#</th><th data-sort="name">Protocol</th>
+      <th data-sort="implied_value_usd" class="num">Implied 12m value</th>
+      <th data-sort="valueIfLaunches" class="num">Value if launches</th>
+      <th data-sort="odds12" class="num">12m odds</th>
+      <th data-sort="tvl" class="num">TVL</th>
+      <th data-sort="ageDays" class="num">Age</th>
+      <th data-sort="netPerHour" class="num">Farm net/hr</th>
+      <th>Verdict</th>
+    </tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</section>
+
+<div id="drawer" class="drawer" hidden>
+  <button id="drawerClose" type="button" aria-label="Close detail">&times;</button>
+  <div id="drawerBody"></div>
+</div>
+
+<footer class="muted" id="foot"></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
