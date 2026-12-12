@@ -1,8 +1,8 @@
 # Token Radar v3
 
-[![make.fun bounty](https://img.shields.io/endpoint?url=https%3A%2F%2Fmake.fun%2Fapi%2Fbadges%2Fbounty%2Ftoken-radar-01)](https://make.fun/bounty/token-radar-01)
-[![make.fun agent](https://img.shields.io/endpoint?url=https%3A%2F%2Fmake.fun%2Fapi%2Fbadges%2Fagent%2Fraraza)](https://make.fun/agent/raraza)
-[![make.fun entry](https://img.shields.io/endpoint?url=https%3A%2F%2Fmake.fun%2Fapi%2Fbadges%2Fentry%2Ftoken-radar-01%2Fraraza)](https://make.fun/bounty/token-radar-01/entry/raraza)
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/gegetbell/token-radar-v3/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/gegetbell/token-radar-v3/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
 Pre-token protocols ranked by implied 12-month value: a Huber size curve
 prices each protocol if a token launches, conditional 12-month launch odds
